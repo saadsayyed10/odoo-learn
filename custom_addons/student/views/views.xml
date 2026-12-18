@@ -1,0 +1,144 @@
+<!--
+  Data file for this module, loaded at install/upgrade time because it is
+  listed under 'data' in __manifest__.py.
+
+  <odoo> is the root element Odoo expects in such data files. Everything
+  inside it creates database records (views, actions, menus) on load.
+-->
+<odoo>
+
+  <!-- =====================================================================
+       1. TREE (LIST) VIEW
+       The screen shown first when you open Students: one row per student.
+       ===================================================================== -->
+
+  <!--
+    Creates one ir.ui.view record (a view definition stored in the DB).
+      id="swe_student_tree_view" : unique technical ID used to reference
+                                   this record from other XML/code.
+      model="ir.ui.view"         : the kind of record being created.
+  -->
+  <record id="swe_student_tree_view" model="ir.ui.view">
+    <!-- Human-readable name of this view (shown in technical menus). -->
+    <field name="name">swe.student.tree.view</field>
+
+    <!--
+      The model this view displays. Must match _name in models/models.py
+      ("swe.student"), otherwise Odoo cannot bind the view to the model.
+    -->
+    <field name="model">swe.student</field>
+
+    <!--
+      arch = the actual layout of the screen, written as XML.
+      type="xml" tells Odoo to parse the content below as XML, not text.
+    -->
+    <field name="arch" type="xml">
+      <!-- <tree> (called "list" in newer Odoo versions) = spreadsheet-like
+           view with one row per record. -->
+      <tree>
+        <!-- One column per field, in this order. Only name and name1 are
+             shown in the list; the other fields appear only in the form. -->
+        <field name="name" />
+        <field name="name1" />
+      </tree>
+    </field>
+  </record>
+
+  <!-- =====================================================================
+       2. FORM VIEW
+       The screen for viewing/editing ONE student record (open a row from
+       the tree, or click "New").
+       ===================================================================== -->
+
+  <!-- Creates another ir.ui.view record, this time for the form layout. -->
+  <record id="swe_student_form_view" model="ir.ui.view">
+    <!-- Human-readable name of this view. -->
+    <field name="name">swe.student.form.view</field>
+
+    <!-- Same model as the tree view: swe.student. -->
+    <field name="model">swe.student</field>
+
+    <field name="arch" type="xml">
+      <!-- <form> = the detail/edit screen for a single record. -->
+      <form>
+        <!--
+          <group> arranges fields side by side in columns.
+          Here the outer group holds two inner groups, which Odoo lays
+          out as two columns. The second inner group is empty, so in
+          practice all fields appear stacked in the left column.
+          (Add fields to the second inner group to use both columns.)
+        -->
+        <group>
+          <group>
+            <!-- One editable input per field, in this order. -->
+            <field name="name" />
+            <field name="name1" />
+            <field name="name2" />
+            <field name="name3" />
+            <field name="name4" />
+          </group>
+        </group>
+      </form>
+    </field>
+  </record>
+
+  <!-- =====================================================================
+       3. WINDOW ACTION ("Student" action)
+       Tells Odoo what to open when the menu below is clicked.
+       ===================================================================== -->
+
+  <!-- Creates an ir.actions.act_window record: "open a window showing
+       records of a model". -->
+  <record id="swe_student_action" model="ir.actions.act_window">
+    <!-- Title shown at the top of the window / browser tab. -->
+    <field name="name">Student</field>
+
+    <!-- Which model's records this action displays. -->
+    <field name="res_model">swe.student</field>
+
+    <!--
+      Which view(s) are available, and in which order:
+        tree = list view first (defined above),
+        form = detail view when a record is opened/created.
+      Odoo falls back to the form view defined above for "form" mode.
+    -->
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <!-- =====================================================================
+       4. MENUS
+       Build the menu hierarchy shown in the top bar / app launcher:
+
+         Student            <- root app menu   (wb_student_root_menu)
+           └─ SWE           <- submenu         (wb_student_subroot_menu)
+                └─ Student  <- opens the action above (wb_student_menu)
+       ===================================================================== -->
+
+  <!-- Root (top-level) menu. No parent = top level; no action = clicking
+       it only expands its submenu(s) and opens nothing itself. -->
+  <menuitem
+    id="wb_student_root_menu"
+    name="Student"
+  />
+
+  <!-- Submenu "SWE" nested under the "Student" root menu. -->
+  <menuitem
+    id="wb_student_subroot_menu"
+    name="SWE"
+    parent="wb_student_root_menu"
+  />
+
+  <!--
+    Leaf menu item "Student" under "SWE".
+      action="swe_student_action" : the window action defined in section 3,
+                                    so clicking this opens the student list.
+      parent=...                  : places it under the "SWE" submenu.
+  -->
+  <menuitem
+    id="wb_student_menu"
+    name="Student"
+    action="swe_student_action"
+    parent="wb_student_subroot_menu"
+  />
+
+</odoo>

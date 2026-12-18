@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{
+    "name": """Indian - E-waybill""",
+    "countries": ["in"],
+    "version": "1.03.00",
+    "category": "Accounting/Localizations/EDI",
+    "depends": [
+        "l10n_in_edi",
+    ],
+    "description": """
+Indian - E-waybill
+==================
+Generate e-way bills for the movement of goods from invoices, credit notes and vendor bills
+through a GST Suvidha Provider (GSP).
+
+- Generate the e-way bill from the IRN when the invoice has one, otherwise directly.
+- Cancel the e-way bill on the portal.
+- Print the e-way bill number and validity date on the invoice PDF.
+
+Set the API credentials in Accounting > Configuration > Settings > Indian Integration > Setup Electronic Waybill.
+""",
+    "website": "https://www.odoo.com/documentation/17.0/applications/finance/fiscal_localizations/india.html#india-e-waybill",
+    "data": [
+        "security/ir.model.access.csv",
+        "data/account_edi_data.xml",
+        "data/ewaybill_type_data.xml",
+        "views/account_move_views.xml",
+        "views/edi_pdf_report.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "demo": [
+        "demo/demo_company.xml",
+    ],
+    "installable": True,
+    # not auto_install because the company can be related to the service industry
+    "license": "LGPL-3",
+}
